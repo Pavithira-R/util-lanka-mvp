@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Test coverage
+coverage/
+
+# Logs
+npm-debug.log*
+*.log
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local environment files
+.env
+.env.*
