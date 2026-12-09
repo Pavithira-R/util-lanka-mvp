@@ -1,11 +1,18 @@
-document.addEventListener("DOMContentLoaded", () => {
-  initImageUpload();
-});
+// Photo picker of the "List an Asset" form: drag and drop or browse, up to 3
+// PNG or JPEG photos of at most 5 MB, at least one required.
 
-// Returns the selected listing photos as data URLs. Replaced by initImageUpload when the page has an upload form.
-let getListingImages = () => Promise.resolve([]);
+const MAX_PHOTOS = 3;
+const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 
-// Downscale a photo so a few of them fit in localStorage
+// Replaced by initImageUpload when the page has an upload form
+let readSelectedImages = () => Promise.resolve([]);
+
+/** The selected listing photos as compressed data URLs. */
+export function getListingImages() {
+  return readSelectedImages();
+}
+
+// Downscales a photo so a few of them fit in localStorage
 function compressImage(file, maxSize = 900, quality = 0.75) {
   return new Promise((resolve) => {
     const url = URL.createObjectURL(file);
@@ -27,7 +34,11 @@ function compressImage(file, maxSize = 900, quality = 0.75) {
   });
 }
 
-function initImageUpload() {
+/**
+ * Sets up the photo picker. Call it before the form gets its own submit handler:
+ * the photo check below has to run first so it can stop the listing being published.
+ */
+export function initImageUpload() {
   const listingForm = document.getElementById("modal-listing-form");
   if (!listingForm) return;
 
@@ -40,8 +51,10 @@ function initImageUpload() {
 
   let selectedFiles = [];
 
-  getListingImages = () =>
-    Promise.all(selectedFiles.map(file => compressImage(file))).then(images => images.filter(Boolean));
+  readSelectedImages = () =>
+    Promise.all(selectedFiles.map((file) => compressImage(file))).then((images) =>
+      images.filter(Boolean),
+    );
 
   // Trigger file input click
   const triggerFileInput = (e) => {
@@ -59,19 +72,27 @@ function initImageUpload() {
 
   // Handle Drag & Drop events
   ["dragenter", "dragover"].forEach((eventName) => {
-    dropzone.addEventListener(eventName, (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      dropzone.classList.add("dragover");
-    }, false);
+    dropzone.addEventListener(
+      eventName,
+      (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropzone.classList.add("dragover");
+      },
+      false,
+    );
   });
 
   ["dragleave", "drop"].forEach((eventName) => {
-    dropzone.addEventListener(eventName, (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      dropzone.classList.remove("dragover");
-    }, false);
+    dropzone.addEventListener(
+      eventName,
+      (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropzone.classList.remove("dragover");
+      },
+      false,
+    );
   });
 
   dropzone.addEventListener("drop", (e) => {
@@ -87,24 +108,25 @@ function initImageUpload() {
   function handleFiles(files) {
     // Validate image format (PNG, JPG/JPEG) and size limit (5MB)
     const validFiles = Array.from(files).filter((file) => {
-      const isImage = file.type === "image/png" || file.type === "image/jpeg" || file.type === "image/jpg";
-      const isUnder5MB = file.size <= 5 * 1024 * 1024;
-      
+      const isImage =
+        file.type === "image/png" || file.type === "image/jpeg" || file.type === "image/jpg";
+      const isUnder5MB = file.size <= MAX_PHOTO_BYTES;
+
       if (!isImage) {
         alert(`File "${file.name}" is not a supported format. Please use PNG, JPG or JPEG.`);
       } else if (!isUnder5MB) {
         alert(`File "${file.name}" exceeds the 5MB size limit.`);
       }
-      
+
       return isImage && isUnder5MB;
     });
 
-    if (selectedFiles.length + validFiles.length > 3) {
+    if (selectedFiles.length + validFiles.length > MAX_PHOTOS) {
       alert("You can upload a maximum of 3 images.");
     }
 
     // Append files to available slots
-    const slotsLeft = 3 - selectedFiles.length;
+    const slotsLeft = MAX_PHOTOS - selectedFiles.length;
     selectedFiles = [...selectedFiles, ...validFiles.slice(0, slotsLeft)];
 
     // Reset error styling on successful upload
@@ -116,12 +138,12 @@ function initImageUpload() {
 
   function updatePreviews() {
     const placeholders = previewGrid.querySelectorAll(".preview-placeholder");
-    
+
     placeholders.forEach((placeholder, index) => {
       if (selectedFiles[index]) {
         const file = selectedFiles[index];
         const objectUrl = URL.createObjectURL(file);
-        
+
         placeholder.innerHTML = `
           <img class="preview-image" src="${objectUrl}" alt="Preview image ${index + 1}">
           <span class="remove-image-btn" data-index="${index}">&times;</span>
@@ -161,7 +183,7 @@ function initImageUpload() {
       // Highlight dropzone with error styling
       dropzone.style.borderColor = "#EF4444";
       dropzone.style.backgroundColor = "rgba(239, 68, 68, 0.05)";
-      
+
       dropzone.scrollIntoView({ behavior: "smooth", block: "center" });
       alert("At least one image is required to publish a listing!");
       return false;

@@ -4,9 +4,6 @@ package-lock.json
 assets/
 docs/screenshots/
 
-# Original files in the repo root are formatted when they move into src/
-/*.html
-/*.js
-/*.css
-!/eslint.config.js
-!/vitest.config.js
+# The HTML pages are hand-formatted: reflowing them can change the spacing
+# between inline elements on the page
+*.html
