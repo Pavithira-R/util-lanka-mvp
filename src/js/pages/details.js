@@ -308,6 +308,9 @@ function initBookingCard() {
 
   recalculateTotals();
 
+  // The booking card is a form only for its inputs: it never submits
+  byId("booking-card-form")?.addEventListener("submit", (e) => e.preventDefault());
+
   // "Check availability": needs a name and phone number, then goes to checkout
   const bookingBtn = byId("booking-btn");
   bookingBtn?.addEventListener("click", (e) => {

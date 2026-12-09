@@ -244,7 +244,7 @@
             </div>
 
             <!-- Booking Form -->
-            <form class="booking-form" onsubmit="return false;">
+            <form class="booking-form" id="booking-card-form">
               
               <!-- Rental Mode Selector -->
               <div class="rental-mode-selector" style="display: flex; background: var(--bg-light); padding: 4px; border-radius: var(--radius-md); border: 1px solid var(--border-light); margin-bottom: 0.5rem;">
@@ -533,7 +533,7 @@
 
       <div class="modal-footer">
         <button class="btn btn-outline modal-close">Cancel</button>
-        <button class="btn btn-primary" onclick="document.getElementById('form-submit-trigger').click()">Publish Listing</button>
+        <button type="submit" form="modal-listing-form" class="btn btn-primary">Publish Listing</button>
       </div>
     </div>
   </div>
