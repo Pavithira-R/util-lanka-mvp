@@ -623,16 +623,3 @@ function updateBookingSummary(listing) {
   document.getElementById("summary-deposit").textContent = `LKR ${deposit.toLocaleString()}`;
   document.getElementById("summary-grand-total").textContent = `LKR ${grandTotal.toLocaleString()}`;
 }
-
-// Add dynamic rotation styles on list published (spinner rotation)
-if (!document.getElementById("spin-style-marker")) {
-  const spinStyle = document.createElement('style');
-  spinStyle.id = "spin-style-marker";
-  spinStyle.innerHTML = `
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-  `;
-  document.head.appendChild(spinStyle);
-}

@@ -978,6 +978,17 @@ ul {
   display: block;
 }
 
+/* Loading spinner shown on buttons while a form is being sent */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;

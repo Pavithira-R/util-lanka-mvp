@@ -446,16 +446,3 @@ function closeAllModals() {
 function capitalizeFirstLetter(string) {
   return string.charAt(0).toUpperCase() + string.slice(1);
 }
-
-// Add dynamic spinner rotation style if needed
-if (!document.getElementById("spin-style-marker")) {
-  const spinStyle = document.createElement('style');
-  spinStyle.id = "spin-style-marker";
-  spinStyle.innerHTML = `
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-  `;
-  document.head.appendChild(spinStyle);
-}

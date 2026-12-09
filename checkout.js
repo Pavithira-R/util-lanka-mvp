@@ -295,16 +295,3 @@ function formatDateStr(dateStr) {
   const options = { month: 'short', day: 'numeric', year: 'numeric' };
   return d.toLocaleDateString('en-US', options);
 }
-
-// Dynamic styling for animations
-if (!document.getElementById("spin-style-marker")) {
-  const spinStyle = document.createElement('style');
-  spinStyle.id = "spin-style-marker";
-  spinStyle.innerHTML = `
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-  `;
-  document.head.appendChild(spinStyle);
-}
