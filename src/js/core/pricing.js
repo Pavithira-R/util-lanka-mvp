@@ -31,7 +31,7 @@ export function rentalDuration(startValue, endValue, unit) {
 
 /**
  * Cost breakdown for renting `listing` for `duration` units.
- * `mode` is "daily" (the listing's own unit: day, week or month) or "hourly".
+ * `mode` is "daily" (billed in the listing's own unit: hour, day or month) or "hourly".
  *
  * The refundable deposit is half of one unit's price for daily bookings and
  * half of the whole rental for hourly bookings.
