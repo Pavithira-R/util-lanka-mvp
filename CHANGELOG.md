@@ -1,0 +1,66 @@
+# Changelog
+
+All notable changes to this project are recorded here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Added
+
+- Architecture overview, data model reference, contributing guide, pull request template and this changelog.
+- GitHub Actions workflow that runs lint, the format check and the unit tests with coverage on Node 22 and 24 for every pull request and push to `main`. The coverage report is kept as a workflow artifact. ([#4](https://github.com/Pavithira-R/util-lanka-mvp/pull/4))
+- 144 unit tests with Vitest and jsdom for the core logic and shared UI modules. The core logic must stay at 100% coverage. ([#3](https://github.com/Pavithira-R/util-lanka-mvp/pull/3))
+- Development tooling: `package.json` scripts, ESLint, Prettier, Vitest, `.editorconfig` and `.gitattributes`. ([#1](https://github.com/Pavithira-R/util-lanka-mvp/pull/1), [#2](https://github.com/Pavithira-R/util-lanka-mvp/pull/2))
+
+### Changed
+
+- All JavaScript is now ES modules in `src/js/`, split into data, core logic, shared UI and page modules. Code that was copied between pages, such as the mobile menu, popups, booking popup and pricing, now exists once. The site looks and behaves as before. ([#2](https://github.com/Pavithira-R/util-lanka-mvp/pull/2))
+- Styles moved from `<style>` blocks in the HTML into `src/css/`. ([#2](https://github.com/Pavithira-R/util-lanka-mvp/pull/2))
+- Inline `onclick` handlers replaced with event listeners. ([#2](https://github.com/Pavithira-R/util-lanka-mvp/pull/2))
+- The site must now be served over HTTP (`npm start`) to run locally, because browsers do not load ES modules from `file://`.
+- Node.js 22 or newer is required for development. ([#4](https://github.com/Pavithira-R/util-lanka-mvp/pull/4))
+
+### Fixed
+
+- The "Publishing…" spinner on the dashboard now spins. ([#2](https://github.com/Pavithira-R/util-lanka-mvp/pull/2))
+
+### Removed
+
+- The README, to be rewritten once the restructure is finished. ([#1](https://github.com/Pavithira-R/util-lanka-mvp/pull/1))
+
+### Known issues
+
+These are planned to be fixed:
+
+- The refundable deposit is half of one unit's price for daily bookings, but half of the whole rental for hourly bookings.
+- A listing priced per hour and booked in daily mode is charged its hourly price per day.
+- On the dashboard, turning the festival pause off makes the first three listings active by position, including listings the host had paused. The pause itself is not saved and resets on reload.
+- On the checkout page, "List an Asset" and "Sign In" do nothing. On the other pages, "Sign In" opens the List an Asset form.
+- The mobile menu closes when a link is tapped only on the home page.
+- Text from the List an Asset form is inserted into the page as HTML without escaping.
+
+## 2026-10-10
+
+Improvements to the hackathon demo by [Pavithira-R](https://github.com/Pavithira-R).
+
+### Added
+
+- Map view on Browse Assets, with listings shown as price pins on an OpenStreetMap map.
+- Location search by district or town, covering the five Northern Province districts.
+- Reset Demo Data button on the dashboard.
+- README with features, screenshots, the live demo link and credits.
+
+### Changed
+
+- Listing data moved into one shared file used by every page.
+- New listings are saved with unique ids and their uploaded photos, so they appear on every page and after a reload.
+- New listings use the signed-in host's profile.
+- Listings published on any page appear under My Listings on the dashboard.
+- Quick "Book Now" requests from the home and Browse Assets pages reach the dashboard, and hourly bookings work there too.
+
+### Fixed
+
+- The List an Asset button did not open the form on the home and Browse Assets pages.
+
+## 2026-06-18: original version
+
+The original app was built by [Arankan05](https://github.com/Arankan05) for a hackathon ([original repository](https://github.com/Arankan05/util-lanka-mvp)). It included the home page, Browse Assets with filters, listing details, checkout with the NIC check, the host dashboard, and the List an Asset form with photo upload.
