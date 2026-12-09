@@ -18,7 +18,7 @@
     "url": "git+https://github.com/Pavithira-R/util-lanka-mvp.git"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
