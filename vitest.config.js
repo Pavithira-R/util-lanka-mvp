@@ -13,6 +13,10 @@ export default defineConfig({
     coverage: {
       include: ["src/js/**/*.js"],
       reporter: ["text", "html"],
+      thresholds: {
+        // The core logic has no page code in it, so every line of it is tested
+        "src/js/core/**": { statements: 100, branches: 100, functions: 100, lines: 100 },
+      },
     },
   },
 });
