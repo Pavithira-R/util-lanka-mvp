@@ -324,10 +324,18 @@
   box-shadow: var(--shadow-sm);
 }
 
-.label-today { background-color: var(--primary-green); }
-.label-owner { background-color: var(--primary-dark); }
-.label-booked { background-color: #D97706; }
-.label-trusted { background-color: var(--accent-teal); }
+.label-today {
+  background-color: var(--primary-green);
+}
+.label-owner {
+  background-color: var(--primary-dark);
+}
+.label-booked {
+  background-color: #d97706;
+}
+.label-trusted {
+  background-color: var(--accent-teal);
+}
 
 @media (max-width: 1024px) {
   .layout-split {

@@ -64,7 +64,7 @@
 }
 
 .details-rating span {
-  color: #F59E0B;
+  color: #f59e0b;
   font-size: 1.1rem;
   line-height: 1;
 }
@@ -281,7 +281,7 @@
   overflow: hidden;
   border: 1px solid var(--border-light);
   position: relative;
-  background-color: #E2E8F0;
+  background-color: #e2e8f0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -291,14 +291,14 @@
   position: absolute;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle, #CBD5E1 10%, #E2E8F0 60%);
+  background: radial-gradient(circle, #cbd5e1 10%, #e2e8f0 60%);
   opacity: 0.8;
 }
 
 .map-road {
   position: absolute;
-  background-color: #F1F5F9;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  background-color: #f1f5f9;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 .map-road.vertical {
@@ -336,8 +336,13 @@
 }
 
 @keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
 /* Reviews */
@@ -439,7 +444,7 @@
 }
 
 .booking-card-rating-meta span.star {
-  color: #F59E0B;
+  color: #f59e0b;
 }
 
 .booking-form {
