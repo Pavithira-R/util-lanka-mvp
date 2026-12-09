@@ -3,9 +3,7 @@ import globals from "globals";
 
 export default [
   {
-    // The original page scripts in the repo root share globals between files.
-    // They are linted once they move into src/ as ES modules.
-    ignores: ["node_modules/", "coverage/", "*.js", "!eslint.config.js", "!vitest.config.js"],
+    ignores: ["node_modules/", "coverage/"],
   },
   js.configs.recommended,
   {
@@ -13,6 +11,7 @@ export default [
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: "module",
+      // L is Leaflet, loaded from a CDN on the marketplace page
       globals: { ...globals.browser, L: "readonly" },
     },
   },
