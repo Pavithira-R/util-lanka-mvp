@@ -21,6 +21,7 @@ All notable changes to this project are recorded here. The format is based on [K
 
 ### Fixed
 
+- When the site is served locally with `npm start`, links to a listing open that listing. The local server removed the `?id=` from `details.html` addresses, so every listing page showed the first listing. The live site was not affected.
 - The refundable deposit is half of the whole rental for every booking. Daily and monthly bookings took half of one unit's price, whatever the length of the rental.
 - Booking requests on the dashboard show the unit they were booked in. Monthly bookings were shown in days, such as "1 day(s)" for a one-month storage rental.
 - A listing priced per hour and booked by dates is charged for 8 hours per day, instead of its hourly price per day.

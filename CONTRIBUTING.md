@@ -19,7 +19,7 @@ npm install
 npm start
 ```
 
-`npm start` serves the site locally and prints the address to open, usually `http://localhost:3000`.
+`npm start` serves the site locally and prints the address to open, usually `http://localhost:3000`. Its settings in `serve.json` keep addresses such as `details.html?id=2` as they are, so the listing id is not lost.
 
 Do not open the HTML files by double-clicking them. Browsers block ES modules on `file://` pages, so the scripts would not load. Any static server works, for example the Live Server extension for VS Code.
 
