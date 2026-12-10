@@ -334,6 +334,11 @@ ul {
   cursor: pointer;
 }
 
+/* The mobile menu drawer is only used on small screens: see the 768px media query */
+.mobile-menu-drawer {
+  display: none;
+}
+
 /* HERO SECTION */
 .hero {
   position: relative;

@@ -21,6 +21,7 @@ All notable changes to this project are recorded here. The format is based on [K
 
 ### Fixed
 
+- The mobile menu drawer is now hidden on desktop screens. It added empty space below the header and showed faintly behind it.
 - The mobile menu now closes after a link is tapped on every page, not only the home page.
 - The "Publishing…" spinner on the dashboard now spins. ([#2](https://github.com/Pavithira-R/util-lanka-mvp/pull/2))
 
