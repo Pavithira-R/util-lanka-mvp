@@ -11,8 +11,10 @@ import {
   DEFAULT_NOTIFICATIONS,
   DEFAULT_STATS,
 } from "../data/dashboard-seed.js";
+import { requestUnit } from "../core/bookings.js";
 import { resetDemoData } from "../core/demo.js";
-import { formatLkr } from "../core/format.js";
+import { endFestivalPause, isFestivalPauseOn, startFestivalPause } from "../core/festival-pause.js";
+import { escapeHtml, formatLkr } from "../core/format.js";
 import { loadUserListings } from "../core/listings.js";
 import { STORAGE_KEYS, hasKey, readJSON, writeJSON } from "../core/storage.js";
 import { populateAreaSelects } from "../ui/area-select.js";
@@ -137,14 +139,14 @@ function renderListings() {
       return `
       <div class="dashboard-listing-card">
         <div class="card-img-wrapper">
-          <img src="${item.image}" alt="${item.title}" class="listing-thumb">
-          <span class="status-badge ${statusClass}">${item.status}</span>
+          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="listing-thumb">
+          <span class="status-badge ${statusClass}">${escapeHtml(item.status)}</span>
         </div>
         <div class="card-details">
-          <h4 class="listing-card-title">${item.title}</h4>
-          <p class="listing-card-address">${item.location}</p>
+          <h4 class="listing-card-title">${escapeHtml(item.title)}</h4>
+          <p class="listing-card-address">${escapeHtml(item.location)}</p>
           <div class="listing-card-meta">
-            <span>Rate: <strong>${formatLkr(item.price)} / ${item.unit}</strong></span>
+            <span>Rate: <strong>${formatLkr(item.price)} / ${escapeHtml(item.unit)}</strong></span>
             <span>Earnings: <strong>${formatLkr(item.earnings)}</strong></span>
           </div>
           <div class="listing-card-actions">
@@ -167,11 +169,14 @@ function toggleListingStatus(id) {
     addNotification("Just now", `Paused listing: ${item.title}`);
   } else {
     item.status = "Active";
+    // Turned back on by hand, so ending the festival pause no longer concerns it
+    delete item.pausedForFestival;
     addNotification("Just now", `Activated listing: ${item.title}`);
   }
   save.hostListings();
   renderListings();
   renderNotifications();
+  renderPeakSeasonButton();
 }
 
 function editListing(id) {
@@ -205,18 +210,18 @@ function renderRequests() {
 
   container.innerHTML = bookingRequests
     .map((req) => {
-      const unitName = req.rentMode === "hourly" ? "hour(s)" : "day(s)";
+      const unitName = `${requestUnit(req)}(s)`;
       return `
       <div class="request-item" id="request-item-${req.id}">
         <div class="request-item-details">
           <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; flex-wrap: wrap;">
-            <span class="request-renter-avatar">${req.renter.charAt(0)}</span>
-            <strong class="request-renter-name">${req.renter}</strong>
+            <span class="request-renter-avatar">${escapeHtml(req.renter.charAt(0))}</span>
+            <strong class="request-renter-name">${escapeHtml(req.renter)}</strong>
             <span class="badge badge-teal" style="font-size: 0.65rem; padding: 0.1rem 0.4rem;">Pending Approval</span>
-            <span class="badge" style="font-size: 0.65rem; padding: 0.1rem 0.4rem; background-color: rgba(20, 184, 166, 0.08); color: var(--accent-teal); font-weight: 700; border: 1px solid rgba(20, 184, 166, 0.2);">${req.renterNic ? `NIC Verified: ${req.renterNic}` : "NIC check pending"}</span>
+            <span class="badge" style="font-size: 0.65rem; padding: 0.1rem 0.4rem; background-color: rgba(20, 184, 166, 0.08); color: var(--accent-teal); font-weight: 700; border: 1px solid rgba(20, 184, 166, 0.2);">${req.renterNic ? `NIC Verified: ${escapeHtml(req.renterNic)}` : "NIC check pending"}</span>
           </div>
-          <p class="request-asset-title">${req.assetTitle}</p>
-          <p class="request-dates-range">${req.dates} (${req.duration} ${unitName})</p>
+          <p class="request-asset-title">${escapeHtml(req.assetTitle)}</p>
+          <p class="request-dates-range">${escapeHtml(req.dates)} (${escapeHtml(req.duration)} ${escapeHtml(unitName)})</p>
           <p class="request-total-price">Requested Rent Value: <strong>${formatLkr(req.price)}</strong></p>
         </div>
         <div class="request-item-actions">
@@ -293,11 +298,11 @@ function renderEarnings() {
       const statusClass = row.status === "Confirmed" ? "badge-confirmed" : "badge-paid";
       return `
       <tr>
-        <td><strong>${row.assetTitle}</strong></td>
-        <td>${row.renter}</td>
-        <td>${row.dates}</td>
+        <td><strong>${escapeHtml(row.assetTitle)}</strong></td>
+        <td>${escapeHtml(row.renter)}</td>
+        <td>${escapeHtml(row.dates)}</td>
         <td><strong>${formatLkr(row.amount)}</strong></td>
-        <td><span class="status-tag ${statusClass}">${row.status}</span></td>
+        <td><span class="status-tag ${statusClass}">${escapeHtml(row.status)}</span></td>
       </tr>
     `;
     })
@@ -312,41 +317,52 @@ function renderNotifications() {
     .map(
       (n) => `
       <div class="notification-item">
-        <span class="notification-time">${n.time}</span>
-        <p class="notification-text">${n.text}</p>
+        <span class="notification-time">${escapeHtml(n.time)}</span>
+        <p class="notification-text">${escapeHtml(n.text)}</p>
       </div>
     `,
     )
     .join("");
 }
 
-// "Nallur Festival Pause": pauses every active listing during the festival week
+// The button shows whether the festival pause is on, which is saved with the listings
+function renderPeakSeasonButton() {
+  const toggleBtn = byId("btn-toggle-peak-season");
+  if (!toggleBtn) return;
+
+  const isOn = isFestivalPauseOn(hostListings);
+  toggleBtn.classList.toggle("active", isOn);
+  if (isOn) {
+    toggleBtn.textContent = "Peak Mode Active (Listings Paused)";
+    toggleBtn.style.backgroundColor = "#EF4444";
+    toggleBtn.style.color = "white";
+  } else {
+    toggleBtn.textContent = "Activate Nallur Festival Pause";
+    toggleBtn.style.backgroundColor = "var(--accent-teal-light)";
+    toggleBtn.style.color = "var(--accent-teal)";
+  }
+}
+
+// "Nallur Festival Pause": pauses every active listing during the festival week, see
+// core/festival-pause.js
 function initPeakSeasonToggle() {
   const toggleBtn = byId("btn-toggle-peak-season");
   if (!toggleBtn) return;
 
+  renderPeakSeasonButton();
   toggleBtn.addEventListener("click", () => {
-    const isPeak = toggleBtn.classList.toggle("active");
-    if (isPeak) {
-      toggleBtn.textContent = "Peak Mode Active (Listings Paused)";
-      toggleBtn.style.backgroundColor = "#EF4444";
-      toggleBtn.style.color = "white";
-      hostListings.forEach((item) => {
-        if (item.status === "Active") item.status = "Paused";
-      });
+    if (isFestivalPauseOn(hostListings)) {
+      endFestivalPause(hostListings);
+      addNotification("Just now", "Peak season emergency pause deactivated. Listings restored");
+    } else if (startFestivalPause(hostListings) > 0) {
       addNotification("Just now", "Peak season emergency pause activated for Nallur festival week");
     } else {
-      toggleBtn.textContent = "Activate Nallur Festival Pause";
-      toggleBtn.style.backgroundColor = "var(--accent-teal-light)";
-      toggleBtn.style.color = "var(--accent-teal)";
-      // Turns the first three listings back on
-      hostListings[0].status = "Active";
-      hostListings[1].status = "Active";
-      hostListings[2].status = "Active";
-      addNotification("Just now", "Peak season emergency pause deactivated. Listings restored");
+      addNotification("Just now", "No active listings to pause for Nallur festival week");
     }
+    save.hostListings();
     renderListings();
     renderNotifications();
+    renderPeakSeasonButton();
   });
 }
 

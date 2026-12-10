@@ -56,7 +56,7 @@ function updateSummary() {
   const cost = calculateBookingCost(listing, rentMode, duration);
   const unit = rentMode === "hourly" ? "hour" : listing.unit;
 
-  byId("summary-base-rate").innerHTML = `${formatLkr(cost.rate)} &times; ${duration} ${unit}(s)`;
+  byId("summary-base-rate").textContent = `${formatLkr(cost.rate)} × ${duration} ${unit}(s)`;
   byId("summary-base-total").textContent = formatLkr(cost.baseCost);
   byId("summary-platform-fee").textContent = formatLkr(cost.platformFee);
   byId("summary-deposit").textContent = formatLkr(cost.deposit);

@@ -31,8 +31,8 @@
 
         <div class="nav-actions">
           <button class="btn btn-outline list-asset-trigger" id="nav-list-btn">List an Asset</button>
-          <button class="btn btn-primary list-asset-trigger" id="nav-signin-btn"
-            style="background-color: var(--primary-dark);">Sign In</button>
+          <a href="dashboard.html" class="btn btn-primary" id="nav-dashboard-link"
+            style="background-color: var(--primary-dark);">My Dashboard</a>
         </div>
 
         <button class="menu-toggle" id="menu-toggle-btn" aria-label="Open Navigation Menu">
@@ -46,6 +46,21 @@
       </nav>
     </div>
   </header>
+
+  <!-- MOBILE MENU DRAWER -->
+  <div class="mobile-menu-drawer" id="mobile-menu">
+    <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+      <a href="#" class="mobile-nav-link">Home</a>
+      <a href="marketplace.html" class="mobile-nav-link">Browse Assets</a>
+      <a href="#how-it-works-section" class="mobile-nav-link">How it Works</a>
+      <a href="#trust-section" class="mobile-nav-link">Trust & Safety</a>
+      <a href="dashboard.html" class="mobile-nav-link">Dashboard</a>
+    </nav>
+    <div class="mobile-nav-actions">
+      <button class="btn btn-outline list-asset-trigger">List an Asset</button>
+      <a href="dashboard.html" class="btn btn-primary" style="background-color: var(--primary-dark);">My Dashboard</a>
+    </div>
+  </div>
 
   <!-- HERO SECTION -->
   <section class="hero">

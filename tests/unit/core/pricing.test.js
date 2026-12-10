@@ -50,6 +50,17 @@ describe("rentalDuration", () => {
     expect(rentalDuration("2026-07-01", "2026-07-20", "month")).toBe(1);
   });
 
+  it("counts 8 working hours per day for hourly listings", () => {
+    expect(rentalDuration("2026-06-18", "2026-06-21", "hour")).toBe(24);
+    expect(rentalDuration("2026-06-18", "2026-06-18", "hour")).toBe(8);
+  });
+
+  it("charges an hourly listing booked by date for 8 hours a day", () => {
+    const listing = { price: 500, unit: "hour" };
+    const duration = rentalDuration("2026-06-18", "2026-06-20", listing.unit);
+    expect(calculateBookingCost(listing, "daily", duration).baseCost).toBe(8000);
+  });
+
   it("falls back to 1 when a date is missing", () => {
     expect(rentalDuration("", "", "day")).toBe(1);
     expect(rentalDuration("", "", "month")).toBe(1);
@@ -62,8 +73,8 @@ describe("calculateBookingCost", () => {
       rate: 6500,
       baseCost: 19500,
       platformFee: 975,
-      deposit: 3250,
-      grandTotal: 23725,
+      deposit: 9750,
+      grandTotal: 30225,
     });
   });
 
@@ -86,10 +97,13 @@ describe("calculateBookingCost", () => {
     expect(cost).toEqual({ rate: 50, baseCost: 150, platformFee: 8, deposit: 75, grandTotal: 233 });
   });
 
-  // Current behaviour, listed as a known issue: the daily deposit does not grow with the duration
-  it("takes half of one unit's price as the deposit for daily bookings", () => {
+  it("takes half of the whole rental as the deposit for daily bookings", () => {
     expect(calculateBookingCost(van, "daily", 1).deposit).toBe(3250);
-    expect(calculateBookingCost(van, "daily", 10).deposit).toBe(3250);
+    expect(calculateBookingCost(van, "daily", 10).deposit).toBe(32500);
+  });
+
+  it("takes half of the whole rental as the deposit for monthly bookings", () => {
+    expect(calculateBookingCost({ price: 2500, unit: "month" }, "daily", 3).deposit).toBe(3750);
   });
 
   it("takes half of the whole rental as the deposit for hourly bookings", () => {

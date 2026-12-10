@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
-import { addBookingRequest } from "../../../src/js/core/bookings.js";
+import { addBookingRequest, requestUnit } from "../../../src/js/core/bookings.js";
 import {
   DEFAULT_BOOKING_REQUESTS,
   DEFAULT_NOTIFICATIONS,
   DEFAULT_STATS,
 } from "../../../src/js/data/dashboard-seed.js";
 
-const van = { id: 2, title: "Mini Van" };
+const van = { id: 2, title: "Mini Van", unit: "day" };
 const request = {
   renter: "Test Renter",
   renterNic: "951234567V",
@@ -30,6 +30,7 @@ describe("addBookingRequest", () => {
       assetTitle: "Mini Van",
       dates: "Jun 18, 2026 - Jun 20, 2026",
       duration: 2,
+      unit: "day",
       price: 13000,
       status: "Pending",
       rentMode: "daily",
@@ -86,6 +87,15 @@ describe("addBookingRequest", () => {
     expect(renterPhone).toBe("");
   });
 
+  it("counts the duration in the listing's unit for daily bookings", () => {
+    const storage = { id: 6, title: "Storage Room", unit: "month" };
+    expect(addBookingRequest({ ...request, asset: storage, duration: 1 }).unit).toBe("month");
+  });
+
+  it("counts the duration in hours for hourly bookings", () => {
+    expect(addBookingRequest({ ...request, rentMode: "hourly", duration: 4 }).unit).toBe("hour");
+  });
+
   it("does not change the seed data", () => {
     const before = JSON.stringify([DEFAULT_BOOKING_REQUESTS, DEFAULT_STATS, DEFAULT_NOTIFICATIONS]);
     addBookingRequest(request);
@@ -101,5 +111,20 @@ describe("addBookingRequest", () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     expect(addBookingRequest(request).renter).toBe("Test Renter");
     expect(error).toHaveBeenCalledOnce();
+  });
+});
+
+describe("requestUnit", () => {
+  it("uses the unit saved with the request", () => {
+    expect(requestUnit({ unit: "month", rentMode: "daily" })).toBe("month");
+  });
+
+  it("falls back to hours or days for requests saved without a unit", () => {
+    expect(requestUnit({ rentMode: "hourly" })).toBe("hour");
+    expect(requestUnit({ rentMode: "daily" })).toBe("day");
+  });
+
+  it("gives every seed request the unit of its listing", () => {
+    expect(DEFAULT_BOOKING_REQUESTS.map(requestUnit)).toEqual(["hour", "day", "month"]);
   });
 });

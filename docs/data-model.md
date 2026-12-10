@@ -9,14 +9,14 @@ All access to `localStorage` goes through `src/js/core/storage.js`. Values are s
 
 ## Storage keys
 
-| Key                      | Contents                                                             | Written by                                      | Read by                                |
-| ------------------------ | -------------------------------------------------------------------- | ----------------------------------------------- | -------------------------------------- |
-| `userListings`           | [Listings](#listing) published in this browser, newest first         | List an Asset form (every page except checkout) | Every page, through `listingsDatabase` |
-| `hostListings`           | The dashboard's [host listings](#host-listing)                       | Dashboard                                       | Dashboard                              |
-| `bookingRequests`        | Pending [booking requests](#booking-request)                         | Booking popup, checkout, dashboard              | Dashboard                              |
-| `completedBookings`      | Rows of the earnings table ([completed booking](#completed-booking)) | Dashboard (approving a request)                 | Dashboard                              |
-| `dashboardStats`         | The four [dashboard stats](#dashboard-stats)                         | Booking popup, checkout, dashboard              | Dashboard                              |
-| `dashboardNotifications` | [Notifications](#notification), newest first                         | Booking popup, checkout, dashboard              | Dashboard                              |
+| Key                      | Contents                                                             | Written by                         | Read by                                |
+| ------------------------ | -------------------------------------------------------------------- | ---------------------------------- | -------------------------------------- |
+| `userListings`           | [Listings](#listing) published in this browser, newest first         | List an Asset form (every page)    | Every page, through `listingsDatabase` |
+| `hostListings`           | The dashboard's [host listings](#host-listing)                       | Dashboard                          | Dashboard                              |
+| `bookingRequests`        | Pending [booking requests](#booking-request)                         | Booking popup, checkout, dashboard | Dashboard                              |
+| `completedBookings`      | Rows of the earnings table ([completed booking](#completed-booking)) | Dashboard (approving a request)    | Dashboard                              |
+| `dashboardStats`         | The four [dashboard stats](#dashboard-stats)                         | Booking popup, checkout, dashboard | Dashboard                              |
+| `dashboardNotifications` | [Notifications](#notification), newest first                         | Booking popup, checkout, dashboard | Dashboard                              |
 
 The keys are defined once, in `STORAGE_KEYS` in `core/storage.js`.
 
@@ -28,7 +28,7 @@ A saved value is used as long as it is valid JSON and not `null`. An empty list 
 
 **Reset Demo Data** on the dashboard removes all six keys (`resetDemoData` in `core/demo.js`) and reloads the page, which brings back the seed data. Other keys in `localStorage` are left alone.
 
-What is **not** saved: the wishlist hearts, filter choices, and the festival pause on the dashboard. These reset when the page reloads.
+What is **not** saved: the wishlist hearts and filter choices. These reset when the page reloads.
 
 ## Listing
 
@@ -64,29 +64,33 @@ The List an Asset form accepts 1 to 3 PNG or JPEG photos of at most 5 MB each. B
 
 A shorter copy of a listing, used for "My Listings" on the dashboard. Saved under `hostListings`.
 
-| Field                                                                                | Notes                                         |
-| ------------------------------------------------------------------------------------ | --------------------------------------------- |
-| `id`, `title`, `category`, `location`, `price`, `unit`, `rating`, `reviews`, `image` | Copied from the listing.                      |
-| `status`                                                                             | `"Active"` or `"Paused"`.                     |
-| `earnings`                                                                           | Total earned in LKR. New listings start at 0. |
+| Field                                                                                | Notes                                                                                                                          |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `id`, `title`, `category`, `location`, `price`, `unit`, `rating`, `reviews`, `image` | Copied from the listing.                                                                                                       |
+| `status`                                                                             | `"Active"` or `"Paused"`.                                                                                                      |
+| `pausedForFestival`                                                                  | `true` on listings paused by the festival pause. Ending the pause turns these back on and removes the flag. Missing otherwise. |
+| `earnings`                                                                           | Total earned in LKR. New listings start at 0.                                                                                  |
+
+The festival pause on the dashboard is on while any listing has `pausedForFestival`, so it is saved with the listings. Listings the host paused themselves stay paused when it ends.
 
 ## Booking request
 
 A renter's request, waiting for the host. Created by `addBookingRequest` in `core/bookings.js` and saved under `bookingRequests`, newest first.
 
-| Field         | Type   | Example                         | Notes                                                                   |
-| ------------- | ------ | ------------------------------- | ----------------------------------------------------------------------- |
-| `id`          | number | `104`                           | One more than the highest id saved. Never below 101.                    |
-| `renter`      | string | `"Test Renter"`                 |                                                                         |
-| `renterNic`   | string | `"951234567V"`                  | Empty for quick bookings, which do not ask for a NIC number.            |
-| `renterPhone` | string | `"0771234567"`                  | May be empty.                                                           |
-| `assetId`     | number | `2`                             | The listing's id.                                                       |
-| `assetTitle`  | string | `"Mini Van"`                    |                                                                         |
-| `dates`       | string | `"Jun 18, 2026 - Jun 20, 2026"` | Text as shown to the user, not a date value.                            |
-| `duration`    | number | `2`                             | In the listing's unit for daily bookings, in hours for hourly bookings. |
-| `price`       | number | `13000`                         | The rental amount in LKR, without the fee and deposit.                  |
-| `status`      | string | `"Pending"`                     |                                                                         |
-| `rentMode`    | string | `"daily"`                       | `daily` or `hourly`.                                                    |
+| Field         | Type   | Example                         | Notes                                                                                                                                                                                  |
+| ------------- | ------ | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`          | number | `104`                           | One more than the highest id saved. Never below 101.                                                                                                                                   |
+| `renter`      | string | `"Test Renter"`                 |                                                                                                                                                                                        |
+| `renterNic`   | string | `"951234567V"`                  | Empty for quick bookings, which do not ask for a NIC number.                                                                                                                           |
+| `renterPhone` | string | `"0771234567"`                  | May be empty.                                                                                                                                                                          |
+| `assetId`     | number | `2`                             | The listing's id.                                                                                                                                                                      |
+| `assetTitle`  | string | `"Mini Van"`                    |                                                                                                                                                                                        |
+| `dates`       | string | `"Jun 18, 2026 - Jun 20, 2026"` | Text as shown to the user, not a date value.                                                                                                                                           |
+| `duration`    | number | `2`                             | Counted in `unit`.                                                                                                                                                                     |
+| `unit`        | string | `"day"`                         | `hour` for hourly bookings, otherwise the listing's unit: `hour`, `day` or `month`. Requests saved without it count as `hour` for hourly bookings and `day` otherwise (`requestUnit`). |
+| `price`       | number | `13000`                         | The rental amount in LKR, without the fee and deposit.                                                                                                                                 |
+| `status`      | string | `"Pending"`                     |                                                                                                                                                                                        |
+| `rentMode`    | string | `"daily"`                       | `daily` or `hourly`.                                                                                                                                                                   |
 
 Adding a request also adds 1 to `pendingRequests` in the stats and puts a "New booking request from …" notification first.
 
@@ -148,21 +152,21 @@ On the map, each listing is placed near its town centre and moved slightly by it
 
 Booking costs are calculated by `calculateBookingCost` in `core/pricing.js`, the same way everywhere.
 
-| Part               | Daily booking                        | Hourly booking                        |
-| ------------------ | ------------------------------------ | ------------------------------------- |
-| Rate               | `price` per listing unit             | `priceHourly`, or `price / 8` rounded |
-| Rental             | rate × number of units               | rate × number of hours                |
-| Platform fee       | 5% of the rental, rounded            | 5% of the rental, rounded             |
-| Refundable deposit | 50% of **one unit's** price, rounded | 50% of the **whole rental**, rounded  |
-| Total              | rental + fee + deposit               | rental + fee + deposit                |
+| Part               | Daily booking              | Hourly booking                        |
+| ------------------ | -------------------------- | ------------------------------------- |
+| Rate               | `price` per listing unit   | `priceHourly`, or `price / 8` rounded |
+| Rental             | rate × number of units     | rate × number of hours                |
+| Platform fee       | 5% of the rental, rounded  | 5% of the rental, rounded             |
+| Refundable deposit | 50% of the rental, rounded | 50% of the rental, rounded            |
+| Total              | rental + fee + deposit     | rental + fee + deposit                |
 
-**Duration** for daily bookings (`rentalDuration`) is counted between the start and end dates: in calendar months for monthly listings, and in days for everything else. It is always at least 1.
+**Duration** for daily bookings (`rentalDuration`) is counted between the start and end dates: in calendar months for monthly listings, in days for daily listings, and in hours for hourly listings, at 8 working hours per day (3 days is 24 hours). It is always at least 1.
 
 Example: the mini van (LKR 6,500 a day, LKR 800 an hour).
 
 | Booking | Rental     | Fee     | Deposit   | Total      |
 | ------- | ---------- | ------- | --------- | ---------- |
-| 3 days  | LKR 19,500 | LKR 975 | LKR 3,250 | LKR 23,725 |
+| 3 days  | LKR 19,500 | LKR 975 | LKR 9,750 | LKR 30,225 |
 | 5 hours | LKR 4,000  | LKR 200 | LKR 2,000 | LKR 6,200  |
 
 ## NIC numbers
