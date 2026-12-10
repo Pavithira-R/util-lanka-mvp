@@ -11,6 +11,7 @@ import {
   DEFAULT_NOTIFICATIONS,
   DEFAULT_STATS,
 } from "../data/dashboard-seed.js";
+import { requestUnit } from "../core/bookings.js";
 import { resetDemoData } from "../core/demo.js";
 import { endFestivalPause, isFestivalPauseOn, startFestivalPause } from "../core/festival-pause.js";
 import { escapeHtml, formatLkr } from "../core/format.js";
@@ -209,7 +210,7 @@ function renderRequests() {
 
   container.innerHTML = bookingRequests
     .map((req) => {
-      const unitName = req.rentMode === "hourly" ? "hour(s)" : "day(s)";
+      const unitName = `${requestUnit(req)}(s)`;
       return `
       <div class="request-item" id="request-item-${req.id}">
         <div class="request-item-details">
@@ -220,7 +221,7 @@ function renderRequests() {
             <span class="badge" style="font-size: 0.65rem; padding: 0.1rem 0.4rem; background-color: rgba(20, 184, 166, 0.08); color: var(--accent-teal); font-weight: 700; border: 1px solid rgba(20, 184, 166, 0.2);">${req.renterNic ? `NIC Verified: ${escapeHtml(req.renterNic)}` : "NIC check pending"}</span>
           </div>
           <p class="request-asset-title">${escapeHtml(req.assetTitle)}</p>
-          <p class="request-dates-range">${escapeHtml(req.dates)} (${escapeHtml(req.duration)} ${unitName})</p>
+          <p class="request-dates-range">${escapeHtml(req.dates)} (${escapeHtml(req.duration)} ${escapeHtml(unitName)})</p>
           <p class="request-total-price">Requested Rent Value: <strong>${formatLkr(req.price)}</strong></p>
         </div>
         <div class="request-item-actions">

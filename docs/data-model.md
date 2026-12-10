@@ -77,19 +77,20 @@ The festival pause on the dashboard is on while any listing has `pausedForFestiv
 
 A renter's request, waiting for the host. Created by `addBookingRequest` in `core/bookings.js` and saved under `bookingRequests`, newest first.
 
-| Field         | Type   | Example                         | Notes                                                                   |
-| ------------- | ------ | ------------------------------- | ----------------------------------------------------------------------- |
-| `id`          | number | `104`                           | One more than the highest id saved. Never below 101.                    |
-| `renter`      | string | `"Test Renter"`                 |                                                                         |
-| `renterNic`   | string | `"951234567V"`                  | Empty for quick bookings, which do not ask for a NIC number.            |
-| `renterPhone` | string | `"0771234567"`                  | May be empty.                                                           |
-| `assetId`     | number | `2`                             | The listing's id.                                                       |
-| `assetTitle`  | string | `"Mini Van"`                    |                                                                         |
-| `dates`       | string | `"Jun 18, 2026 - Jun 20, 2026"` | Text as shown to the user, not a date value.                            |
-| `duration`    | number | `2`                             | In the listing's unit for daily bookings, in hours for hourly bookings. |
-| `price`       | number | `13000`                         | The rental amount in LKR, without the fee and deposit.                  |
-| `status`      | string | `"Pending"`                     |                                                                         |
-| `rentMode`    | string | `"daily"`                       | `daily` or `hourly`.                                                    |
+| Field         | Type   | Example                         | Notes                                                                                                                                                                                  |
+| ------------- | ------ | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`          | number | `104`                           | One more than the highest id saved. Never below 101.                                                                                                                                   |
+| `renter`      | string | `"Test Renter"`                 |                                                                                                                                                                                        |
+| `renterNic`   | string | `"951234567V"`                  | Empty for quick bookings, which do not ask for a NIC number.                                                                                                                           |
+| `renterPhone` | string | `"0771234567"`                  | May be empty.                                                                                                                                                                          |
+| `assetId`     | number | `2`                             | The listing's id.                                                                                                                                                                      |
+| `assetTitle`  | string | `"Mini Van"`                    |                                                                                                                                                                                        |
+| `dates`       | string | `"Jun 18, 2026 - Jun 20, 2026"` | Text as shown to the user, not a date value.                                                                                                                                           |
+| `duration`    | number | `2`                             | Counted in `unit`.                                                                                                                                                                     |
+| `unit`        | string | `"day"`                         | `hour` for hourly bookings, otherwise the listing's unit: `hour`, `day` or `month`. Requests saved without it count as `hour` for hourly bookings and `day` otherwise (`requestUnit`). |
+| `price`       | number | `13000`                         | The rental amount in LKR, without the fee and deposit.                                                                                                                                 |
+| `status`      | string | `"Pending"`                     |                                                                                                                                                                                        |
+| `rentMode`    | string | `"daily"`                       | `daily` or `hourly`.                                                                                                                                                                   |
 
 Adding a request also adds 1 to `pendingRequests` in the stats and puts a "New booking request from …" notification first.
 

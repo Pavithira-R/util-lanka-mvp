@@ -21,6 +21,7 @@ All notable changes to this project are recorded here. The format is based on [K
 
 ### Fixed
 
+- Booking requests on the dashboard show the unit they were booked in. Monthly bookings were shown in days, such as "1 day(s)" for a one-month storage rental.
 - A listing priced per hour and booked by dates is charged for 8 hours per day, instead of its hourly price per day.
 - Turning the dashboard's festival pause off now turns back on only the listings it paused, and the pause is saved, so it stays on after a reload.
 - Listing, booking and notification text is escaped before it is added to the page, so text containing HTML is shown as typed and cannot run code.
