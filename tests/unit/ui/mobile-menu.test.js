@@ -45,18 +45,12 @@ describe("initMobileMenu", () => {
     expect(isOpen()).toBe(true);
   });
 
-  it("closes when a link is clicked, if asked to", () => {
-    initMobileMenu({ closeOnLinkClick: true });
-    toggle.click();
-    link.click();
-    expect(isOpen()).toBe(false);
-  });
-
-  it("stays open when a link is clicked by default", () => {
+  it("closes when a menu link is clicked", () => {
     initMobileMenu();
     toggle.click();
     link.click();
-    expect(isOpen()).toBe(true);
+    expect(isOpen()).toBe(false);
+    expect(header.classList.contains("menu-open")).toBe(false);
   });
 
   it("does nothing on pages without a mobile menu", () => {

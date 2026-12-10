@@ -21,6 +21,7 @@ All notable changes to this project are recorded here. The format is based on [K
 
 ### Fixed
 
+- The mobile menu now closes after a link is tapped on every page, not only the home page.
 - The "Publishing…" spinner on the dashboard now spins. ([#2](https://github.com/Pavithira-R/util-lanka-mvp/pull/2))
 
 ### Removed
@@ -35,7 +36,6 @@ These are planned to be fixed:
 - A listing priced per hour and booked in daily mode is charged its hourly price per day.
 - On the dashboard, turning the festival pause off makes the first three listings active by position, including listings the host had paused. The pause itself is not saved and resets on reload.
 - On the checkout page, "List an Asset" and "Sign In" do nothing. On the other pages, "Sign In" opens the List an Asset form.
-- The mobile menu closes when a link is tapped only on the home page.
 - Text from the List an Asset form is inserted into the page as HTML without escaping.
 
 ## 2026-10-10

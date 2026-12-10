@@ -3,9 +3,9 @@ const CLOSE_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="2
 
 /**
  * Opens and closes the mobile navigation drawer. It also closes when the user
- * clicks outside it and, with `closeOnLinkClick`, when a menu link is clicked.
+ * clicks outside it or follows one of its links.
  */
-export function initMobileMenu({ closeOnLinkClick = false } = {}) {
+export function initMobileMenu() {
   const menuToggle = document.getElementById("menu-toggle-btn");
   const mobileMenu = document.getElementById("mobile-menu");
   const header = document.querySelector(".header");
@@ -28,7 +28,6 @@ export function initMobileMenu({ closeOnLinkClick = false } = {}) {
     if (!mobileMenu.contains(e.target) && e.target !== menuToggle) closeMenu();
   });
 
-  if (closeOnLinkClick) {
-    mobileMenu.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
-  }
+  // Links to a section of the same page do not reload it, so close the menu ourselves
+  mobileMenu.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
 }

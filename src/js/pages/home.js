@@ -18,7 +18,7 @@ const wishlist = new Set();
 populateAreaSelects();
 initImageUpload(); // before initListAssetModal, see image-upload.js
 initNavbar();
-initMobileMenu({ closeOnLinkClick: true });
+initMobileMenu();
 initSearch();
 initCategoryFilters();
 renderListings(listingsDatabase);
