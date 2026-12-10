@@ -15,7 +15,8 @@ export function hourlyRate(listing) {
 
 /**
  * Number of billing units between two dates ("YYYY-MM-DD"). Monthly listings
- * count calendar months, everything else counts days. Always at least 1.
+ * count calendar months, hourly listings count 8 working hours per day, and
+ * daily listings count days. Always at least 1.
  */
 export function rentalDuration(startValue, endValue, unit) {
   const start = new Date(startValue);
@@ -26,7 +27,8 @@ export function rentalDuration(startValue, endValue, unit) {
       (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
     return Math.max(1, months || 1);
   }
-  return Math.ceil(Math.abs(end - start) / MS_PER_DAY) || 1;
+  const days = Math.ceil(Math.abs(end - start) / MS_PER_DAY) || 1;
+  return unit === "hour" ? days * WORK_HOURS_PER_DAY : days;
 }
 
 /**

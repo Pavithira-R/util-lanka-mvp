@@ -21,6 +21,7 @@ All notable changes to this project are recorded here. The format is based on [K
 
 ### Fixed
 
+- A listing priced per hour and booked by dates is charged for 8 hours per day, instead of its hourly price per day.
 - Turning the dashboard's festival pause off now turns back on only the listings it paused, and the pause is saved, so it stays on after a reload.
 - Listing, booking and notification text is escaped before it is added to the page, so text containing HTML is shown as typed and cannot run code.
 - "Sign In" is now "My Dashboard" and links to the host dashboard, since the demo has no accounts.
@@ -39,7 +40,6 @@ All notable changes to this project are recorded here. The format is based on [K
 These are planned to be fixed:
 
 - The refundable deposit is half of one unit's price for daily bookings, but half of the whole rental for hourly bookings.
-- A listing priced per hour and booked in daily mode is charged its hourly price per day.
 
 ## 2026-10-10
 

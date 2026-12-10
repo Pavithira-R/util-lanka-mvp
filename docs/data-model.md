@@ -159,7 +159,7 @@ Booking costs are calculated by `calculateBookingCost` in `core/pricing.js`, the
 | Refundable deposit | 50% of **one unit's** price, rounded | 50% of the **whole rental**, rounded  |
 | Total              | rental + fee + deposit               | rental + fee + deposit                |
 
-**Duration** for daily bookings (`rentalDuration`) is counted between the start and end dates: in calendar months for monthly listings, and in days for everything else. It is always at least 1.
+**Duration** for daily bookings (`rentalDuration`) is counted between the start and end dates: in calendar months for monthly listings, in days for daily listings, and in hours for hourly listings, at 8 working hours per day (3 days is 24 hours). It is always at least 1.
 
 Example: the mini van (LKR 6,500 a day, LKR 800 an hour).
 

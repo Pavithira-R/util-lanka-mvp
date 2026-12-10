@@ -50,6 +50,17 @@ describe("rentalDuration", () => {
     expect(rentalDuration("2026-07-01", "2026-07-20", "month")).toBe(1);
   });
 
+  it("counts 8 working hours per day for hourly listings", () => {
+    expect(rentalDuration("2026-06-18", "2026-06-21", "hour")).toBe(24);
+    expect(rentalDuration("2026-06-18", "2026-06-18", "hour")).toBe(8);
+  });
+
+  it("charges an hourly listing booked by date for 8 hours a day", () => {
+    const listing = { price: 500, unit: "hour" };
+    const duration = rentalDuration("2026-06-18", "2026-06-20", listing.unit);
+    expect(calculateBookingCost(listing, "daily", duration).baseCost).toBe(8000);
+  });
+
   it("falls back to 1 when a date is missing", () => {
     expect(rentalDuration("", "", "day")).toBe(1);
     expect(rentalDuration("", "", "month")).toBe(1);
