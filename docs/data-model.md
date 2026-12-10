@@ -152,13 +152,13 @@ On the map, each listing is placed near its town centre and moved slightly by it
 
 Booking costs are calculated by `calculateBookingCost` in `core/pricing.js`, the same way everywhere.
 
-| Part               | Daily booking                        | Hourly booking                        |
-| ------------------ | ------------------------------------ | ------------------------------------- |
-| Rate               | `price` per listing unit             | `priceHourly`, or `price / 8` rounded |
-| Rental             | rate × number of units               | rate × number of hours                |
-| Platform fee       | 5% of the rental, rounded            | 5% of the rental, rounded             |
-| Refundable deposit | 50% of **one unit's** price, rounded | 50% of the **whole rental**, rounded  |
-| Total              | rental + fee + deposit               | rental + fee + deposit                |
+| Part               | Daily booking              | Hourly booking                        |
+| ------------------ | -------------------------- | ------------------------------------- |
+| Rate               | `price` per listing unit   | `priceHourly`, or `price / 8` rounded |
+| Rental             | rate × number of units     | rate × number of hours                |
+| Platform fee       | 5% of the rental, rounded  | 5% of the rental, rounded             |
+| Refundable deposit | 50% of the rental, rounded | 50% of the rental, rounded            |
+| Total              | rental + fee + deposit     | rental + fee + deposit                |
 
 **Duration** for daily bookings (`rentalDuration`) is counted between the start and end dates: in calendar months for monthly listings, in days for daily listings, and in hours for hourly listings, at 8 working hours per day (3 days is 24 hours). It is always at least 1.
 
@@ -166,7 +166,7 @@ Example: the mini van (LKR 6,500 a day, LKR 800 an hour).
 
 | Booking | Rental     | Fee     | Deposit   | Total      |
 | ------- | ---------- | ------- | --------- | ---------- |
-| 3 days  | LKR 19,500 | LKR 975 | LKR 3,250 | LKR 23,725 |
+| 3 days  | LKR 19,500 | LKR 975 | LKR 9,750 | LKR 30,225 |
 | 5 hours | LKR 4,000  | LKR 200 | LKR 2,000 | LKR 6,200  |
 
 ## NIC numbers

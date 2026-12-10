@@ -34,17 +34,12 @@ export function rentalDuration(startValue, endValue, unit) {
 /**
  * Cost breakdown for renting `listing` for `duration` units.
  * `mode` is "daily" (billed in the listing's own unit: hour, day or month) or "hourly".
- *
- * The refundable deposit is half of one unit's price for daily bookings and
- * half of the whole rental for hourly bookings.
+ * The refundable deposit is half of the whole rental.
  */
 export function calculateBookingCost(listing, mode, duration) {
   const rate = mode === "hourly" ? hourlyRate(listing) : listing.price;
   const baseCost = rate * duration;
-  const deposit =
-    mode === "hourly"
-      ? Math.round(rate * duration * DEPOSIT_RATE)
-      : Math.round(listing.price * DEPOSIT_RATE);
+  const deposit = Math.round(baseCost * DEPOSIT_RATE);
   const platformFee = Math.round(baseCost * PLATFORM_FEE_RATE);
 
   return {

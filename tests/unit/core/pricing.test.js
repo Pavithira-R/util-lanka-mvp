@@ -73,8 +73,8 @@ describe("calculateBookingCost", () => {
       rate: 6500,
       baseCost: 19500,
       platformFee: 975,
-      deposit: 3250,
-      grandTotal: 23725,
+      deposit: 9750,
+      grandTotal: 30225,
     });
   });
 
@@ -97,10 +97,13 @@ describe("calculateBookingCost", () => {
     expect(cost).toEqual({ rate: 50, baseCost: 150, platformFee: 8, deposit: 75, grandTotal: 233 });
   });
 
-  // Current behaviour, listed as a known issue: the daily deposit does not grow with the duration
-  it("takes half of one unit's price as the deposit for daily bookings", () => {
+  it("takes half of the whole rental as the deposit for daily bookings", () => {
     expect(calculateBookingCost(van, "daily", 1).deposit).toBe(3250);
-    expect(calculateBookingCost(van, "daily", 10).deposit).toBe(3250);
+    expect(calculateBookingCost(van, "daily", 10).deposit).toBe(32500);
+  });
+
+  it("takes half of the whole rental as the deposit for monthly bookings", () => {
+    expect(calculateBookingCost({ price: 2500, unit: "month" }, "daily", 3).deposit).toBe(3750);
   });
 
   it("takes half of the whole rental as the deposit for hourly bookings", () => {
