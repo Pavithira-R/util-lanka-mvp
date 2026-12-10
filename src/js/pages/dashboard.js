@@ -12,6 +12,7 @@ import {
   DEFAULT_STATS,
 } from "../data/dashboard-seed.js";
 import { resetDemoData } from "../core/demo.js";
+import { endFestivalPause, isFestivalPauseOn, startFestivalPause } from "../core/festival-pause.js";
 import { escapeHtml, formatLkr } from "../core/format.js";
 import { loadUserListings } from "../core/listings.js";
 import { STORAGE_KEYS, hasKey, readJSON, writeJSON } from "../core/storage.js";
@@ -167,11 +168,14 @@ function toggleListingStatus(id) {
     addNotification("Just now", `Paused listing: ${item.title}`);
   } else {
     item.status = "Active";
+    // Turned back on by hand, so ending the festival pause no longer concerns it
+    delete item.pausedForFestival;
     addNotification("Just now", `Activated listing: ${item.title}`);
   }
   save.hostListings();
   renderListings();
   renderNotifications();
+  renderPeakSeasonButton();
 }
 
 function editListing(id) {
@@ -320,33 +324,44 @@ function renderNotifications() {
     .join("");
 }
 
-// "Nallur Festival Pause": pauses every active listing during the festival week
+// The button shows whether the festival pause is on, which is saved with the listings
+function renderPeakSeasonButton() {
+  const toggleBtn = byId("btn-toggle-peak-season");
+  if (!toggleBtn) return;
+
+  const isOn = isFestivalPauseOn(hostListings);
+  toggleBtn.classList.toggle("active", isOn);
+  if (isOn) {
+    toggleBtn.textContent = "Peak Mode Active (Listings Paused)";
+    toggleBtn.style.backgroundColor = "#EF4444";
+    toggleBtn.style.color = "white";
+  } else {
+    toggleBtn.textContent = "Activate Nallur Festival Pause";
+    toggleBtn.style.backgroundColor = "var(--accent-teal-light)";
+    toggleBtn.style.color = "var(--accent-teal)";
+  }
+}
+
+// "Nallur Festival Pause": pauses every active listing during the festival week, see
+// core/festival-pause.js
 function initPeakSeasonToggle() {
   const toggleBtn = byId("btn-toggle-peak-season");
   if (!toggleBtn) return;
 
+  renderPeakSeasonButton();
   toggleBtn.addEventListener("click", () => {
-    const isPeak = toggleBtn.classList.toggle("active");
-    if (isPeak) {
-      toggleBtn.textContent = "Peak Mode Active (Listings Paused)";
-      toggleBtn.style.backgroundColor = "#EF4444";
-      toggleBtn.style.color = "white";
-      hostListings.forEach((item) => {
-        if (item.status === "Active") item.status = "Paused";
-      });
+    if (isFestivalPauseOn(hostListings)) {
+      endFestivalPause(hostListings);
+      addNotification("Just now", "Peak season emergency pause deactivated. Listings restored");
+    } else if (startFestivalPause(hostListings) > 0) {
       addNotification("Just now", "Peak season emergency pause activated for Nallur festival week");
     } else {
-      toggleBtn.textContent = "Activate Nallur Festival Pause";
-      toggleBtn.style.backgroundColor = "var(--accent-teal-light)";
-      toggleBtn.style.color = "var(--accent-teal)";
-      // Turns the first three listings back on
-      hostListings[0].status = "Active";
-      hostListings[1].status = "Active";
-      hostListings[2].status = "Active";
-      addNotification("Just now", "Peak season emergency pause deactivated. Listings restored");
+      addNotification("Just now", "No active listings to pause for Nallur festival week");
     }
+    save.hostListings();
     renderListings();
     renderNotifications();
+    renderPeakSeasonButton();
   });
 }
 

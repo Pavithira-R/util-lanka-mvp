@@ -55,17 +55,18 @@ Because `core` never touches the page, it can be tested quickly without a browse
 
 ### Core modules
 
-| Module          | What it does                                                                                                          |
-| --------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `storage.js`    | Reads and writes JSON in `localStorage` and never throws when storage is full or unavailable. Defines `STORAGE_KEYS`. |
-| `listings.js`   | `listingsDatabase` (published listings first, then the seed listings), `findListing`, `publishListing`.               |
-| `bookings.js`   | `addBookingRequest`: saves a request for the host dashboard.                                                          |
-| `pricing.js`    | `calculateBookingCost`, `rentalDuration`, `hourlyRate`.                                                               |
-| `validation.js` | `isValidNic` for Sri Lankan NIC numbers.                                                                              |
-| `locations.js`  | Finds a listing's town and district, and its map position.                                                            |
-| `filters.js`    | `filterListings` and `sortListings` for search results.                                                               |
-| `format.js`     | Text helpers: `escapeHtml`, `formatLkr`, date formats, `capitalize`.                                                  |
-| `demo.js`       | `resetDemoData`: clears everything the demo saved.                                                                    |
+| Module              | What it does                                                                                                          |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `storage.js`        | Reads and writes JSON in `localStorage` and never throws when storage is full or unavailable. Defines `STORAGE_KEYS`. |
+| `listings.js`       | `listingsDatabase` (published listings first, then the seed listings), `findListing`, `publishListing`.               |
+| `bookings.js`       | `addBookingRequest`: saves a request for the host dashboard.                                                          |
+| `pricing.js`        | `calculateBookingCost`, `rentalDuration`, `hourlyRate`.                                                               |
+| `validation.js`     | `isValidNic` for Sri Lankan NIC numbers.                                                                              |
+| `locations.js`      | Finds a listing's town and district, and its map position.                                                            |
+| `filters.js`        | `filterListings` and `sortListings` for search results.                                                               |
+| `format.js`         | Text helpers: `escapeHtml`, `formatLkr`, date formats, `capitalize`.                                                  |
+| `demo.js`           | `resetDemoData`: clears everything the demo saved.                                                                    |
+| `festival-pause.js` | Starts and ends the dashboard's festival pause, which turns back on only the listings it paused.                      |
 
 ### UI modules
 

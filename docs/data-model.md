@@ -28,7 +28,7 @@ A saved value is used as long as it is valid JSON and not `null`. An empty list 
 
 **Reset Demo Data** on the dashboard removes all six keys (`resetDemoData` in `core/demo.js`) and reloads the page, which brings back the seed data. Other keys in `localStorage` are left alone.
 
-What is **not** saved: the wishlist hearts, filter choices, and the festival pause on the dashboard. These reset when the page reloads.
+What is **not** saved: the wishlist hearts and filter choices. These reset when the page reloads.
 
 ## Listing
 
@@ -64,11 +64,14 @@ The List an Asset form accepts 1 to 3 PNG or JPEG photos of at most 5 MB each. B
 
 A shorter copy of a listing, used for "My Listings" on the dashboard. Saved under `hostListings`.
 
-| Field                                                                                | Notes                                         |
-| ------------------------------------------------------------------------------------ | --------------------------------------------- |
-| `id`, `title`, `category`, `location`, `price`, `unit`, `rating`, `reviews`, `image` | Copied from the listing.                      |
-| `status`                                                                             | `"Active"` or `"Paused"`.                     |
-| `earnings`                                                                           | Total earned in LKR. New listings start at 0. |
+| Field                                                                                | Notes                                                                                                                          |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `id`, `title`, `category`, `location`, `price`, `unit`, `rating`, `reviews`, `image` | Copied from the listing.                                                                                                       |
+| `status`                                                                             | `"Active"` or `"Paused"`.                                                                                                      |
+| `pausedForFestival`                                                                  | `true` on listings paused by the festival pause. Ending the pause turns these back on and removes the flag. Missing otherwise. |
+| `earnings`                                                                           | Total earned in LKR. New listings start at 0.                                                                                  |
+
+The festival pause on the dashboard is on while any listing has `pausedForFestival`, so it is saved with the listings. Listings the host paused themselves stay paused when it ends.
 
 ## Booking request
 

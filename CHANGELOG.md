@@ -21,6 +21,7 @@ All notable changes to this project are recorded here. The format is based on [K
 
 ### Fixed
 
+- Turning the dashboard's festival pause off now turns back on only the listings it paused, and the pause is saved, so it stays on after a reload.
 - Listing, booking and notification text is escaped before it is added to the page, so text containing HTML is shown as typed and cannot run code.
 - "Sign In" is now "My Dashboard" and links to the host dashboard, since the demo has no accounts.
 - "List an Asset" now opens the listing form on the checkout page too.
@@ -39,7 +40,6 @@ These are planned to be fixed:
 
 - The refundable deposit is half of one unit's price for daily bookings, but half of the whole rental for hourly bookings.
 - A listing priced per hour and booked in daily mode is charged its hourly price per day.
-- On the dashboard, turning the festival pause off makes the first three listings active by position, including listings the host had paused. The pause itself is not saved and resets on reload.
 
 ## 2026-10-10
 
