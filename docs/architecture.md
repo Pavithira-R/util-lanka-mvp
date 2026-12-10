@@ -64,7 +64,7 @@ Because `core` never touches the page, it can be tested quickly without a browse
 | `validation.js` | `isValidNic` for Sri Lankan NIC numbers.                                                                              |
 | `locations.js`  | Finds a listing's town and district, and its map position.                                                            |
 | `filters.js`    | `filterListings` and `sortListings` for search results.                                                               |
-| `format.js`     | Text helpers: `formatLkr`, date formats, `capitalize`.                                                                |
+| `format.js`     | Text helpers: `escapeHtml`, `formatLkr`, date formats, `capitalize`.                                                  |
 | `demo.js`       | `resetDemoData`: clears everything the demo saved.                                                                    |
 
 ### UI modules

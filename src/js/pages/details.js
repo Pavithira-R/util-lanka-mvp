@@ -4,7 +4,7 @@
 // Demo note: a real app must not trust ids from the URL. A backend has to check
 // that the signed-in user may see each record it returns.
 
-import { capitalize, formatLkr, todayISO } from "../core/format.js";
+import { capitalize, escapeHtml, formatLkr, todayISO } from "../core/format.js";
 import { findListing, listingsDatabase } from "../core/listings.js";
 import { calculateBookingCost, hourlyRate, rentalDuration } from "../core/pricing.js";
 import { populateAreaSelects } from "../ui/area-select.js";
@@ -111,8 +111,8 @@ function renderSpecs() {
     const spec = document.createElement("div");
     spec.className = "spec-card";
     spec.innerHTML = `
-      <span class="spec-label">${capitalize(key)}</span>
-      <span class="spec-value">${val}</span>
+      <span class="spec-label">${escapeHtml(capitalize(key))}</span>
+      <span class="spec-value">${escapeHtml(val)}</span>
     `;
     container.appendChild(spec);
   });
@@ -151,15 +151,15 @@ function renderReviews() {
     review.innerHTML = `
       <div class="review-header">
         <div class="review-author-meta">
-          <div class="review-author-avatar">${rev.author.charAt(0)}</div>
+          <div class="review-author-avatar">${escapeHtml(rev.author.charAt(0))}</div>
           <div>
-            <h5 class="review-author-name">${rev.author}</h5>
-            <span class="review-date">${rev.date}</span>
+            <h5 class="review-author-name">${escapeHtml(rev.author)}</h5>
+            <span class="review-date">${escapeHtml(rev.date)}</span>
           </div>
         </div>
         <div class="review-rating-stars">${starsHtml(rev.rating)}</div>
       </div>
-      <p class="review-comment">"${rev.comment}"</p>
+      <p class="review-comment">"${escapeHtml(rev.comment)}"</p>
     `;
     container.appendChild(review);
   });
@@ -218,8 +218,7 @@ function recalculateTotals() {
   }
 
   const cost = calculateBookingCost(currentAsset, currentRentMode, duration);
-  byId("summary-duration-label").innerHTML =
-    `${formatLkr(cost.rate)} &times; ${duration} ${unit}(s)`;
+  byId("summary-duration-label").textContent = `${formatLkr(cost.rate)} × ${duration} ${unit}(s)`;
   byId("summary-base-total").textContent = formatLkr(cost.baseCost);
   byId("summary-platform-fee").textContent = formatLkr(cost.platformFee);
   byId("summary-deposit").textContent = formatLkr(cost.deposit);

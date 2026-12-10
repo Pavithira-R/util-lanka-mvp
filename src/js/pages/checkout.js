@@ -127,7 +127,7 @@ function recalculateTotals() {
 
   byId("summary-dates-label").textContent = datesText();
   byId("summary-duration-label").textContent = durationText();
-  byId("price-item-label").innerHTML = `${formatLkr(cost.rate)} &times; ${durationText()}`;
+  byId("price-item-label").textContent = `${formatLkr(cost.rate)} × ${durationText()}`;
   byId("price-item-total").textContent = formatLkr(cost.baseCost);
   byId("platform-fee-total").textContent = formatLkr(cost.platformFee);
   byId("deposit-total").textContent = formatLkr(cost.deposit);

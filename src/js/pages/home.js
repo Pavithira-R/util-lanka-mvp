@@ -2,7 +2,7 @@
 // tabs, testimonials, and the booking and List an Asset popups.
 
 import { filterListings } from "../core/filters.js";
-import { capitalize, formatLkr } from "../core/format.js";
+import { capitalize, escapeHtml, formatLkr } from "../core/format.js";
 import { listingsDatabase } from "../core/listings.js";
 import { populateAreaSelects } from "../ui/area-select.js";
 import { initBookingModal, openBookingModal } from "../ui/booking-modal.js";
@@ -104,7 +104,7 @@ function listingCardHtml(item) {
     .map(
       ([key, val]) => `
           <div class="listing-spec-item">
-            <span><strong>${capitalize(key)}:</strong> ${val}</span>
+            <span><strong>${escapeHtml(capitalize(key))}:</strong> ${escapeHtml(val)}</span>
           </div>
         `,
     )
@@ -117,14 +117,14 @@ function listingCardHtml(item) {
       <div class="listing-card" data-id="${item.id}">
         <div class="listing-image-container">
           <a href="details.html?id=${item.id}">
-            <img class="listing-img" src="${item.image}" alt="${item.title}" loading="lazy" />
+            <img class="listing-img" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
           </a>
           <button class="listing-wishlist-btn ${isFav}" aria-label="Add to wishlist" data-id="${item.id}">
             <svg class="heart-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="${heartFill}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
             </svg>
           </button>
-          <span class="badge badge-teal listing-category-badge">${capitalize(item.category)}</span>
+          <span class="badge badge-teal listing-category-badge">${escapeHtml(capitalize(item.category))}</span>
         </div>
 
         <div class="listing-content">
@@ -134,18 +134,18 @@ function listingCardHtml(item) {
                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
                 <circle cx="12" cy="10" r="3"></circle>
               </svg>
-              ${item.location}
+              ${escapeHtml(item.location)}
             </span>
             <span class="listing-rating">
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
               </svg>
-              ${item.rating} <span style="font-size:0.75rem; color:var(--text-light); font-weight:400;">(${item.reviews})</span>
+              ${escapeHtml(item.rating)} <span style="font-size:0.75rem; color:var(--text-light); font-weight:400;">(${escapeHtml(item.reviews)})</span>
             </span>
           </div>
 
           <a href="details.html?id=${item.id}" style="color: inherit; text-decoration: none;">
-            <h3 class="listing-title">${item.title}</h3>
+            <h3 class="listing-title">${escapeHtml(item.title)}</h3>
           </a>
 
           <div class="listing-specs">
@@ -154,7 +154,7 @@ function listingCardHtml(item) {
 
           <div class="listing-price-container">
             <div class="listing-price">
-              ${formatLkr(item.price)}<span> / ${item.unit}</span>
+              ${formatLkr(item.price)}<span> / ${escapeHtml(item.unit)}</span>
             </div>
             <button class="btn btn-secondary btn-sm book-now-btn" data-id="${item.id}" style="padding: 0.5rem 1rem; font-size: 0.85rem; border-radius: var(--radius-md);">
               Book Now

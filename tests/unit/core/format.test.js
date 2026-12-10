@@ -1,11 +1,40 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   capitalize,
+  escapeHtml,
   formatLkr,
   formatLongDate,
   formatShortDate,
   todayISO,
 } from "../../../src/js/core/format.js";
+
+describe("escapeHtml", () => {
+  it("escapes the characters that have a meaning in HTML", () => {
+    expect(escapeHtml(`<b>Tom & "Jerry"</b>`)).toBe(
+      "&lt;b&gt;Tom &amp; &quot;Jerry&quot;&lt;/b&gt;",
+    );
+    expect(escapeHtml("it's")).toBe("it&#39;s");
+  });
+
+  it("turns a script tag into plain text", () => {
+    const div = document.createElement("div");
+    div.innerHTML = `<p>${escapeHtml("<img src=x onerror=alert(1)>")}</p>`;
+    expect(div.querySelector("img")).toBeNull();
+    expect(div.textContent).toBe("<img src=x onerror=alert(1)>");
+  });
+
+  it("leaves ordinary text unchanged", () => {
+    expect(escapeHtml("Secure Dry Storage Room (15x20 ft)")).toBe(
+      "Secure Dry Storage Room (15x20 ft)",
+    );
+  });
+
+  it("accepts numbers and treats missing values as empty", () => {
+    expect(escapeHtml(4.9)).toBe("4.9");
+    expect(escapeHtml(undefined)).toBe("");
+    expect(escapeHtml(null)).toBe("");
+  });
+});
 
 describe("capitalize", () => {
   it("upper-cases the first letter only", () => {

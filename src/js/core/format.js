@@ -1,3 +1,14 @@
+const HTML_ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+
+/**
+ * Makes text safe to put inside an HTML template, in element content or a quoted attribute.
+ * Use it for anything a user typed or that was read back from saved data.
+ * '<b>Tom & "Jerry"</b>' -> "&lt;b&gt;Tom &amp; &quot;Jerry&quot;&lt;/b&gt;"
+ */
+export function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => HTML_ESCAPES[char]);
+}
+
 /** "kitchens" -> "Kitchens" */
 export function capitalize(text) {
   return text.charAt(0).toUpperCase() + text.slice(1);

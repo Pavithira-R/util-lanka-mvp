@@ -52,6 +52,7 @@ Read [docs/architecture.md](docs/architecture.md) for the full picture. In short
 Further guidelines:
 
 - **Use ES modules** with explicit, relative imports that end in `.js`.
+- **Escape text before putting it in an HTML template.** Wrap any listing, booking or saved value in `escapeHtml` from `core/format.js`, or set it with `textContent` instead of `innerHTML`.
 - **Never add inline event handlers** (`onclick="…"`) to HTML or to rendered markup. Use `addEventListener`, or one listener on a container for lists that are re-rendered, like the dashboard does.
 - **Keep the HTML pages in the repository root.** GitHub Pages serves the site from there.
 - **Save data only through `core/storage.js`**, and add any new key to `STORAGE_KEYS` so that Reset Demo Data clears it. Then document it in [docs/data-model.md](docs/data-model.md).
