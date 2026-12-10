@@ -6,6 +6,7 @@ All notable changes to this project are recorded here. The format is based on [K
 
 ### Added
 
+- End-to-end tests with Playwright that click through the main flows on desktop and phone screens, including a check that every page fits a phone screen. CI runs them on every pull request.
 - Architecture overview, data model reference, contributing guide, pull request template and this changelog.
 - GitHub Actions workflow that runs lint, the format check and the unit tests with coverage on Node 22 and 24 for every pull request and push to `main`. The coverage report is kept as a workflow artifact. ([#4](https://github.com/Pavithira-R/util-lanka-mvp/pull/4))
 - 144 unit tests with Vitest and jsdom for the core logic and shared UI modules. The core logic must stay at 100% coverage. ([#3](https://github.com/Pavithira-R/util-lanka-mvp/pull/3))
