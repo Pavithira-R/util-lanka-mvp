@@ -6,6 +6,7 @@ All notable changes to this project are recorded here. The format is based on [K
 
 ### Added
 
+- A README with the live demo, features, screenshots (including a phone screenshot), setup, testing and project structure.
 - End-to-end tests with Playwright that click through the main flows on desktop and phone screens, including a check that every page fits a phone screen. CI runs them on every pull request.
 - Architecture overview, data model reference, contributing guide, pull request template and this changelog.
 - GitHub Actions workflow that runs lint, the format check and the unit tests with coverage on Node 22 and 24 for every pull request and push to `main`. The coverage report is kept as a workflow artifact. ([#4](https://github.com/Pavithira-R/util-lanka-mvp/pull/4))
@@ -36,10 +37,6 @@ All notable changes to this project are recorded here. The format is based on [K
 - The mobile menu now closes after a link is tapped on every page, not only the home page.
 - The "Publishing…" spinner on the dashboard now spins. ([#2](https://github.com/Pavithira-R/util-lanka-mvp/pull/2))
 
-### Removed
-
-- The README, to be rewritten once the restructure is finished. ([#1](https://github.com/Pavithira-R/util-lanka-mvp/pull/1))
-
 ## 2026-10-10
 
 Improvements to the hackathon demo by [Pavithira-R](https://github.com/Pavithira-R).
@@ -49,7 +46,6 @@ Improvements to the hackathon demo by [Pavithira-R](https://github.com/Pavithira
 - Map view on Browse Assets, with listings shown as price pins on an OpenStreetMap map.
 - Location search by district or town, covering the five Northern Province districts.
 - Reset Demo Data button on the dashboard.
-- README with features, screenshots, the live demo link and credits.
 
 ### Changed
 
