@@ -26,8 +26,9 @@ src/
     │                 booking popup, List an Asset form, photo upload, spinner
     └── pages/        One entry module per HTML page
 tests/
-├── setup.js          Runs before every test: clears storage and the page
-└── unit/             Unit tests, mirroring src/js
+├── setup.js          Runs before every unit test: clears storage and the page
+├── unit/             Unit tests, mirroring src/js
+└── e2e/              End-to-end tests that click through the pages in a browser
 ```
 
 The HTML pages stay in the repository root because GitHub Pages serves the site straight from the root of `main`.

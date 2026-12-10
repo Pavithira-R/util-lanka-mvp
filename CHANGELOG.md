@@ -6,6 +6,7 @@ All notable changes to this project are recorded here. The format is based on [K
 
 ### Added
 
+- End-to-end tests with Playwright that click through the main flows on desktop and phone screens, including a check that every page fits a phone screen. CI runs them on every pull request.
 - Architecture overview, data model reference, contributing guide, pull request template and this changelog.
 - GitHub Actions workflow that runs lint, the format check and the unit tests with coverage on Node 22 and 24 for every pull request and push to `main`. The coverage report is kept as a workflow artifact. ([#4](https://github.com/Pavithira-R/util-lanka-mvp/pull/4))
 - 144 unit tests with Vitest and jsdom for the core logic and shared UI modules. The core logic must stay at 100% coverage. ([#3](https://github.com/Pavithira-R/util-lanka-mvp/pull/3))
@@ -21,6 +22,8 @@ All notable changes to this project are recorded here. The format is based on [K
 
 ### Fixed
 
+- The dashboard, listing details and checkout pages fit phone screens. They were wider than the screen, so phones zoomed out and showed them small. Fields shown side by side are now stacked on screens narrower than 480px, so dates are not cut off.
+- When the site is served locally with `npm start`, links to a listing open that listing. The local server removed the `?id=` from `details.html` addresses, so every listing page showed the first listing. The live site was not affected.
 - The refundable deposit is half of the whole rental for every booking. Daily and monthly bookings took half of one unit's price, whatever the length of the rental.
 - Booking requests on the dashboard show the unit they were booked in. Monthly bookings were shown in days, such as "1 day(s)" for a one-month storage rental.
 - A listing priced per hour and booked by dates is charged for 8 hours per day, instead of its hourly price per day.

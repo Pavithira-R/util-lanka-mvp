@@ -1,8 +1,10 @@
 # Dependencies
 node_modules/
 
-# Test coverage
+# Test coverage and end-to-end test reports
 coverage/
+playwright-report/
+test-results/
 
 # Logs
 npm-debug.log*

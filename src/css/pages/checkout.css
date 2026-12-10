@@ -20,6 +20,11 @@
   align-items: flex-start;
 }
 
+/* Lets the columns shrink to the screen width on phones instead of widening the page */
+.checkout-split-layout > * {
+  min-width: 0;
+}
+
 /* Checkout Left Panel Form Card */
 .checkout-form-card {
   background-color: var(--bg-white);
@@ -380,5 +385,13 @@
   }
   .checkout-summary-card {
     position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Three payment cards share a narrow row: let them shrink and wrap their titles */
+  .payment-card {
+    min-width: 0;
+    padding: 0.75rem 0.5rem;
   }
 }

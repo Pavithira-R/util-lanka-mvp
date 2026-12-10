@@ -8,7 +8,7 @@ process.env.TZ = "Asia/Colombo";
 export default defineConfig({
   test: {
     environment: "jsdom",
-    include: ["tests/**/*.test.js"],
+    include: ["tests/unit/**/*.test.js"],
     setupFiles: ["tests/setup.js"],
     coverage: {
       include: ["src/js/**/*.js"],

@@ -459,6 +459,11 @@
   gap: 0.75rem;
 }
 
+/* Date inputs are wide by default: let them shrink so the two fit side by side on phones */
+.booking-date-grid > * {
+  min-width: 0;
+}
+
 .booking-summary-list {
   background-color: var(--bg-light);
   border-radius: var(--radius-md);
@@ -606,5 +611,11 @@
   }
   .host-inquiry-details {
     text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .booking-date-grid {
+    grid-template-columns: 1fr;
   }
 }

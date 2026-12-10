@@ -19,23 +19,24 @@ npm install
 npm start
 ```
 
-`npm start` serves the site locally and prints the address to open, usually `http://localhost:3000`.
+`npm start` serves the site locally and prints the address to open, usually `http://localhost:3000`. Its settings in `serve.json` keep addresses such as `details.html?id=2` as they are, so the listing id is not lost.
 
 Do not open the HTML files by double-clicking them. Browsers block ES modules on `file://` pages, so the scripts would not load. Any static server works, for example the Live Server extension for VS Code.
 
 ## Scripts
 
-| Command                 | What it does                                                |
-| ----------------------- | ----------------------------------------------------------- |
-| `npm start`             | Serves the site locally.                                    |
-| `npm test`              | Runs the unit tests once.                                   |
-| `npm run test:watch`    | Runs the tests again on every change.                       |
-| `npm run test:coverage` | Runs the tests and writes a coverage report to `coverage/`. |
-| `npm run lint`          | Checks the JavaScript with ESLint.                          |
-| `npm run format`        | Formats the files with Prettier.                            |
-| `npm run format:check`  | Checks the formatting without changing files.               |
+| Command                 | What it does                                                     |
+| ----------------------- | ---------------------------------------------------------------- |
+| `npm start`             | Serves the site locally.                                         |
+| `npm test`              | Runs the unit tests once.                                        |
+| `npm run test:watch`    | Runs the unit tests again on every change.                       |
+| `npm run test:coverage` | Runs the unit tests and writes a coverage report to `coverage/`. |
+| `npm run test:e2e`      | Runs the end-to-end tests in a browser.                          |
+| `npm run lint`          | Checks the JavaScript with ESLint.                               |
+| `npm run format`        | Formats the files with Prettier.                                 |
+| `npm run format:check`  | Checks the formatting without changing files.                    |
 
-The CI workflow runs `lint`, `format:check` and `test:coverage` on Node 22 and 24 for every pull request. Run them before you push.
+The CI workflow runs `lint`, `format:check` and `test:coverage` on Node 22 and 24, and `test:e2e` on Node 24, for every pull request. Run them before you push.
 
 ## Where code belongs
 
@@ -68,7 +69,9 @@ Formatting is handled by [Prettier](https://prettier.io/) (`.prettierrc.json`: 1
 
 ## Tests
 
-The tests use [Vitest](https://vitest.dev/) with [jsdom](https://github.com/jsdom/jsdom), which provides `document` and `localStorage` without a real browser.
+### Unit tests
+
+The unit tests use [Vitest](https://vitest.dev/) with [jsdom](https://github.com/jsdom/jsdom), which provides `document` and `localStorage` without a real browser.
 
 - Test files live in `tests/unit/`, mirror the `src/js/` folders, and end in `.test.js`.
 - `tests/setup.js` runs before every test. It clears `localStorage` and the page, and afterwards restores mocks and real timers.
@@ -78,13 +81,18 @@ The tests use [Vitest](https://vitest.dev/) with [jsdom](https://github.com/jsdo
 
 **Coverage:** `npm run test:coverage` fails if any part of `src/js/core/` drops below 100% for statements, branches, functions or lines. Add or update tests with every change to `core/`.
 
-The page modules, the booking popup, the List an Asset popup and the photo upload are not unit tested. After changing them, check the main flows in a browser:
+### End-to-end tests
 
-1. **Home:** search, the category filters, and the booking popup in daily and hourly mode.
-2. **Browse Assets:** filters, sorting, the map view, and booking.
-3. **Details to checkout:** the booking card, then an invalid and a valid NIC number.
-4. **List an Asset:** publishing without a photo (it must be refused) and with a photo. The new listing must show on every page.
-5. **Dashboard:** approve and decline requests, pause a listing, then Reset Demo Data.
+The page modules, the booking popup, the List an Asset popup and the photo upload are covered by end-to-end tests instead. They use [Playwright](https://playwright.dev/) to open the real pages in Chromium and click through the main flows: search and filters, the booking popup, booking through checkout with NIC verification, publishing a listing, the dashboard, and the mobile menu.
+
+- Before the first run, download the browser with `npx playwright install chromium`.
+- Test files live in `tests/e2e/` and end in `.spec.js`. Shared steps, such as publishing a listing, are in `tests/e2e/helpers.js`.
+- `playwright.config.js` starts the site on port 4173 and runs the tests on a desktop screen and, for `mobile.spec.js`, on a phone screen. When you run them locally and the site is already running on that port, the tests use it.
+- Every test starts with empty storage, so it sees the seed data. A test that needs saved data creates it through the pages.
+- Playwright dismisses alerts and confirms on its own, which cancels a confirm. Use `acceptNextDialog` from the helpers to accept one and check its message.
+- When a test fails, `npx playwright show-report` opens a report with a trace of each step. In CI the report is kept as a workflow artifact.
+
+The tests check behaviour, not looks. After a visual change, check the pages yourself at a desktop width and a phone width.
 
 ## Making a change
 
