@@ -11,7 +11,9 @@ import { calculateBookingCost, rentalDuration } from "../core/pricing.js";
 import { isValidNic } from "../core/validation.js";
 import { populateAreaSelects } from "../ui/area-select.js";
 import { initImageUpload } from "../ui/image-upload.js";
+import { initListAssetModal } from "../ui/list-asset-modal.js";
 import { initMobileMenu } from "../ui/mobile-menu.js";
+import { initModalDismiss } from "../ui/modals.js";
 import { showButtonSpinner } from "../ui/spinner.js";
 
 const byId = (id) => document.getElementById(id);
@@ -28,11 +30,13 @@ let currentDuration = 1;
 let rentMode = "daily";
 
 populateAreaSelects();
-initImageUpload();
+initImageUpload(); // before initListAssetModal, see image-upload.js
 initMobileMenu();
 loadCheckoutDetails();
 initPaymentSelection();
 initFormSubmit();
+initModalDismiss();
+initListAssetModal({ minDelay: 1500 });
 
 function loadCheckoutDetails() {
   const params = new URLSearchParams(window.location.search);

@@ -9,14 +9,14 @@ All access to `localStorage` goes through `src/js/core/storage.js`. Values are s
 
 ## Storage keys
 
-| Key                      | Contents                                                             | Written by                                      | Read by                                |
-| ------------------------ | -------------------------------------------------------------------- | ----------------------------------------------- | -------------------------------------- |
-| `userListings`           | [Listings](#listing) published in this browser, newest first         | List an Asset form (every page except checkout) | Every page, through `listingsDatabase` |
-| `hostListings`           | The dashboard's [host listings](#host-listing)                       | Dashboard                                       | Dashboard                              |
-| `bookingRequests`        | Pending [booking requests](#booking-request)                         | Booking popup, checkout, dashboard              | Dashboard                              |
-| `completedBookings`      | Rows of the earnings table ([completed booking](#completed-booking)) | Dashboard (approving a request)                 | Dashboard                              |
-| `dashboardStats`         | The four [dashboard stats](#dashboard-stats)                         | Booking popup, checkout, dashboard              | Dashboard                              |
-| `dashboardNotifications` | [Notifications](#notification), newest first                         | Booking popup, checkout, dashboard              | Dashboard                              |
+| Key                      | Contents                                                             | Written by                         | Read by                                |
+| ------------------------ | -------------------------------------------------------------------- | ---------------------------------- | -------------------------------------- |
+| `userListings`           | [Listings](#listing) published in this browser, newest first         | List an Asset form (every page)    | Every page, through `listingsDatabase` |
+| `hostListings`           | The dashboard's [host listings](#host-listing)                       | Dashboard                          | Dashboard                              |
+| `bookingRequests`        | Pending [booking requests](#booking-request)                         | Booking popup, checkout, dashboard | Dashboard                              |
+| `completedBookings`      | Rows of the earnings table ([completed booking](#completed-booking)) | Dashboard (approving a request)    | Dashboard                              |
+| `dashboardStats`         | The four [dashboard stats](#dashboard-stats)                         | Booking popup, checkout, dashboard | Dashboard                              |
+| `dashboardNotifications` | [Notifications](#notification), newest first                         | Booking popup, checkout, dashboard | Dashboard                              |
 
 The keys are defined once, in `STORAGE_KEYS` in `core/storage.js`.
 

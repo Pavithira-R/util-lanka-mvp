@@ -72,10 +72,10 @@ Because `core` never touches the page, it can be tested quickly without a browse
 | Module                | Used on                     | What it does                                                                  |
 | --------------------- | --------------------------- | ----------------------------------------------------------------------------- |
 | `mobile-menu.js`      | Every page                  | Opens and closes the mobile navigation drawer.                                |
-| `modals.js`           | All pages except checkout   | Closing popups, and switching a popup between its form and success message.   |
+| `modals.js`           | Every page                  | Closing popups, and switching a popup between its form and success message.   |
 | `area-select.js`      | Every page                  | Fills the location dropdowns with towns grouped by district.                  |
 | `image-upload.js`     | Every page                  | Photo picker of the List an Asset form: drag and drop, previews, compression. |
-| `list-asset-modal.js` | All pages except checkout   | Opens the List an Asset popup and publishes the listing.                      |
+| `list-asset-modal.js` | Every page                  | Opens the List an Asset popup and publishes the listing.                      |
 | `booking-modal.js`    | Home, Browse Assets         | Quick "Book Now" popup with daily and hourly booking.                         |
 | `listing-actions.js`  | Home, Browse Assets         | Wishlist hearts and Book Now buttons on listing cards.                        |
 | `spinner.js`          | Every page                  | Busy state for buttons while a form is being "sent".                          |

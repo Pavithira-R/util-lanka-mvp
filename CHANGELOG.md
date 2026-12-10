@@ -21,6 +21,7 @@ All notable changes to this project are recorded here. The format is based on [K
 
 ### Fixed
 
+- "List an Asset" now opens the listing form on the checkout page too.
 - The menu button on the home page now opens the mobile menu. The home page had no mobile menu before.
 - The mobile menu drawer is now hidden on desktop screens. It added empty space below the header and showed faintly behind it.
 - The mobile menu now closes after a link is tapped on every page, not only the home page.
@@ -37,7 +38,7 @@ These are planned to be fixed:
 - The refundable deposit is half of one unit's price for daily bookings, but half of the whole rental for hourly bookings.
 - A listing priced per hour and booked in daily mode is charged its hourly price per day.
 - On the dashboard, turning the festival pause off makes the first three listings active by position, including listings the host had paused. The pause itself is not saved and resets on reload.
-- On the checkout page, "List an Asset" and "Sign In" do nothing. On the other pages, "Sign In" opens the List an Asset form.
+- On every page, "Sign In" opens the List an Asset form.
 - Text from the List an Asset form is inserted into the page as HTML without escaping.
 
 ## 2026-10-10
